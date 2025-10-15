@@ -5,7 +5,16 @@ Inspired by the work of **[Schekler et al. (2023)](https://doi.org/10.1111/2041-
 
 ## Installation
 
-A minimal setup can be installed via:
+This project was developed and tested with **Python 3.9.12** using **Conda**.
+
+### 1. Create and activate the environment
+
+```bash
+conda create -n radar-bird python=3.9.12
+conda activate radar-bird
+```
+
+### 2. Install dependencies
 
 ```bash
 pip install tensorflow==2.10.0 tensorflow-addons==0.22.0 numpy pandas opencv-python matplotlib tqdm
@@ -58,11 +67,13 @@ Common flags:
 - For test-time evaluation (if `test_dir` is set), the script will iterate over it similarly to train/val.
 - Inference helper functions live in `utils/` / `model/` (see code). A CLI wrapper will be added later.
 
-## TODOs
+## Planned enhancements
 
 - [ ] Add `requirements.txt` with pinned versions
 - [ ] Add `hdf_to_npy.py` conversion script
 - [ ] Add inference CLI wrapper
+- [ ] Post experiment results + images
+- [ ] Include scripts for video creation
 
 ## Acknowledgements & Prior Work
 
