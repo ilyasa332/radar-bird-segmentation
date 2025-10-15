@@ -8,6 +8,7 @@ def set_model(model_settings):
     model = UNet(**model_settings)
     return model
 
+
 def set_optimizer(optimizer_name, lr, momentum, default_lr=1e-3, default_mom=0.0):
     if optimizer_name == 'adam':
         return tf.keras.optimizers.Adam(learning_rate=lr or default_lr)

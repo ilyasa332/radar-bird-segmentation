@@ -134,6 +134,7 @@ def merge_paths_to_df(image_paths: list[str], label_paths: list[str]):
 
     return df
 
+
 def get_data_paths(data_dir, im_ext='images', lbl_ext='labels'):
     if data_dir is None:
         return {'image_paths': [], 'label_paths': []}

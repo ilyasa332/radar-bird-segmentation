@@ -91,7 +91,6 @@ def augment_example(x, y, flipud=0, fliplr=0, rotate=False, flip_rot=0, rot_ang=
     return tf.clip_by_value(x, min_clip, 1.0), tf.where(y != 0, 1, 0)
 
 
-
 def extract_patches(x, y, patch_size, stride):
     def _extract_single(tensor):
         patches = tf.image.extract_patches(
