@@ -1,0 +1,46 @@
+# Data paths
+train_val_dir: "data_sample/sample"  # Folder dir of both train and val data
+test_dir:
+
+# Output paths
+log_save_dir: "data/training/logs"
+model_save_dir: "data/training/models"
+
+# Data settings
+image_size: 421
+label_size: 421
+viridis: False
+v_max: 20
+patch_dataset: False
+patch_size: 421
+patch_stride: 105
+
+# Train settings
+epochs: 20
+batch_size: 32
+name: "unet_base"
+profile: False
+optimizer: "rmsprop"
+lr: 0.001
+momentum: 0.0
+loss: "binary_crossentropy"
+metrics_threshold: 0.2
+debug: False  # Takes a small sample of the data for training and doesn't cache the dataset
+random_sample: True  # Sample randomly for train/val split (Not recommended - sample per day)
+val_split_ratio: 0.1  # Split ratio of val/train
+
+transforms:
+  flipud: 0
+  fliplr: 0
+  rotate: False
+  flip_rot: 0
+  rot_ang: 22
+  gaus_blur: 0
+
+model_settings:
+  input_size: 256
+  filters: 64
+  depth: 5
+  gn_flag: False
+  gn_groups: 4
+  prev_im_num: 2
