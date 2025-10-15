@@ -33,16 +33,20 @@ def main():
                           label_paths=args['val_paths']['label_paths'],
                           cfg=args,
                           train_flag=False)
-    test_ds = BirdsDataset(image_paths=args['test_paths']['image_paths'],
-                           label_paths=args['test_paths']['label_paths'],
-                           cfg=args,
-                           train_flag=False)
+    if args['test_paths']:
+        test_ds = BirdsDataset(image_paths=args['test_paths']['image_paths'],
+                               label_paths=args['test_paths']['label_paths'],
+                               cfg=args,
+                               train_flag=False)
+        test_ds_dict = {'test': test_ds.bird_ds}
+    else:
+        test_ds_dict = None
 
     # Train
     model.fit(train_ds.bird_ds,
               epochs=args['epochs'],
               validation_data=val_ds.bird_ds,
-              callbacks=build_callbacks({'test': test_ds.bird_ds}, args, model),
+              callbacks=build_callbacks(test_ds_dict, args, model),
               verbose=1)
 
     if args['profile']:

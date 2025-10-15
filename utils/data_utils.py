@@ -44,14 +44,6 @@ def split_data(image_paths, label_paths, split_ratio=0.1, random_state=42, debug
             picked.update(range(s, e))
         return g.iloc[sorted(picked)]
 
-    def _sample_val_random(g: pd.DataFrame) -> pd.DataFrame:
-        total = len(g)
-        target = math.ceil(split_ratio * total)
-        idx = np.arange(total)
-        rng.shuffle(idx)
-        picked = idx[:target]
-        return g.iloc[sorted(picked)]
-
     # Build combined dataframe
     df = merge_paths_to_df(image_paths, label_paths)
     df = df.sort_values(['site', 'type', 'time'], kind='mergesort').reset_index(drop=True)
@@ -62,8 +54,8 @@ def split_data(image_paths, label_paths, split_ratio=0.1, random_state=42, debug
     # Build validation per group
     val_parts = []
     for (site, typ), g in df.groupby(['site', 'type'], group_keys=False):
-        if random_sample:
-            val_g = _sample_val_random(g)
+        if random_sample:  # Split by chunk size 3 because it's minimal amount of frames for an item
+            val_g = _sample_val_by_chunks(g, chunk_size=3)
         elif str(typ).lower() == 'flocks':
             val_g = _sample_val_by_day(g)
         else:
@@ -137,9 +129,9 @@ def merge_paths_to_df(image_paths: list[str], label_paths: list[str]):
 
 def get_data_paths(data_dir, im_ext='images', lbl_ext='labels'):
     if data_dir is None:
-        return {'image_paths': [], 'label_paths': []}
+        return None
     images_wildcard = os.path.join(data_dir, im_ext) + '/*.npy'
-    labels_wildcard = os.path.join(data_dir, lbl_ext) + '/*_label.png'
+    labels_wildcard = os.path.join(data_dir, lbl_ext) + '/*.png'
     image_paths = glob.glob(images_wildcard)
     label_paths = glob.glob(labels_wildcard)
     return {'image_paths': image_paths, 'label_paths': label_paths}

@@ -7,6 +7,7 @@ from utils.data_utils import merge_paths_to_df
 
 
 def prepare_dataset_df(image_paths, label_paths, prev_im_num, batch_size):
+
     df = create_dataset_df(image_paths, label_paths, prev_im_num=prev_im_num)
     dataset_len = len(df)
     print(f"Found a total of {dataset_len} pairs of input-labels.")
@@ -16,6 +17,9 @@ def prepare_dataset_df(image_paths, label_paths, prev_im_num, batch_size):
     print(f"Using {trimmed_len} pairs of input-labels without last residue of batch\n")
 
     df = df.iloc[:trimmed_len]
+
+    if batch_size > len(df):
+        raise ValueError("Batch size is greater than dataset length. Decrease batch size or add data.")
 
     return df, trimmed_len, num_batches
 
@@ -44,19 +48,22 @@ def create_dataset_df(image_paths: list[str], label_paths: list[str],
 
 
 @tf.function
-def augment_example(x, y, flipud=0, fliplr=0, rotate=False, flip_rot=0, rot_ang=22, viridis=False, gaus_blur=0):
+def augment_example(x, y, flipud=0.0, fliplr=0.0, rotate=False, flip_rot=0.0, rot_ang=22.0, viridis=False, gaus_blur=0.0):
     def apply_flip(x, y, prob, axis):
-        if tf.random.uniform(()) < prob:
+        if tf.random.uniform(()) < tf.cast(prob, tf.float32):
             x = tf.reverse(x, axis=[axis])
             y = tf.reverse(y, axis=[axis])
         return x, y
 
     def apply_rot(x, y):
+        # Cast parameter to float32
+        rot_ang_32 = tf.cast(rot_ang, tf.float32)
+
         # Choose angle range either around 180 (upside-down) or around 0
-        if tf.random.uniform(()) < flip_rot:
-            min_deg, max_deg = 180 - rot_ang, 180 + rot_ang  # Around 180
+        if tf.random.uniform(()) < tf.cast(flip_rot, tf.float32):
+            min_deg, max_deg = 180.0 - rot_ang_32, 180.0 + rot_ang_32  # Around 180
         else:
-            min_deg, max_deg = -rot_ang, rot_ang  # Around 0
+            min_deg, max_deg = -rot_ang_32, rot_ang_32  # Around 0
 
         # Sample angle in radians
         angle = tf.random.uniform((), min_deg, max_deg, dtype=tf.float32) * (tnp.pi / 180.0)
@@ -69,7 +76,7 @@ def augment_example(x, y, flipud=0, fliplr=0, rotate=False, flip_rot=0, rot_ang=
         return x, y
 
     def apply_gaus_blur(x, y, filter_shape=3, sigma=1.0):
-        if tf.random.uniform([]) < gaus_blur:
+        if tf.random.uniform([]) < tf.cast(gaus_blur, tf.float32):
             x = tfa.image.gaussian_filter2d(x, filter_shape=filter_shape, sigma=sigma)
         return x, y
 
