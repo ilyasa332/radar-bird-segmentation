@@ -3,8 +3,6 @@
 **UNet-based segmentation model for detecting migratory bird flocks in weather radar data.**  
 Inspired by the work of **[Schekler et al. (2023)](https://doi.org/10.1111/2041-210X.14161)**, this implementation provides a practical, configurable training pipeline with architecture and training improvements adapted for experimentation and deployment.
 
----
-
 ## Installation
 
 A minimal setup can be installed via:
@@ -12,8 +10,6 @@ A minimal setup can be installed via:
 ```bash
 pip install tensorflow==2.10.0 tensorflow-addons==0.22.0 numpy pandas opencv-python matplotlib tqdm
 ```
-
----
 
 ## Quick Start
 
@@ -56,15 +52,11 @@ Common flags:
 > 5) train with callbacks/logging
 > 6) save to `model_save_dir`
 
----
-
 ## Evaluation & Inference
 
 - Validation happens automatically from the configured split.
 - For test-time evaluation (if `test_dir` is set), the script will iterate over it similarly to train/val.
 - Inference helper functions live in `utils/` / `model/` (see code). A CLI wrapper will be added later.
-
----
 
 ## TODOs
 
@@ -72,15 +64,11 @@ Common flags:
 - [ ] Add `hdf_to_npy.py` conversion script
 - [ ] Add inference CLI wrapper
 
----
-
 ## Acknowledgements & Prior Work
 
 This project was developed with awareness of the original implementation: [UNET-flocks-detection repository](https://github.com/Inbal-Schekler/UNET-flocks-detection).
 
 While that repository explored a similar problem space, the implementation here introduces a different architecture, data preparation, configuration system, and training strategy aimed at improving extensibility and deployment readiness.
-
----
 
 ## License
 
