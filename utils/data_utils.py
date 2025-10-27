@@ -5,7 +5,7 @@ import os
 import numpy as np
 import pandas as pd
 
-from utils.parsing_utils import extract_type, extract_time, extract_site
+from utils.io_utils import extract_type, extract_time, extract_site
 
 
 def split_data(image_paths, label_paths, split_ratio=0.1, random_state=42, debug=False, random_sample=False):

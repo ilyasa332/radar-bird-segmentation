@@ -24,7 +24,13 @@ pip install tensorflow==2.10.0 tensorflow-addons==0.22.0 numpy pandas opencv-pyt
 
 A sample dataset and example folder structure are included in the `data_sample/` directory.
 
-To start training, configure `exp1.yaml` and run:
+### 1. Generate npy files
+
+Use the script `hdf_to_im.py` to convert HDF files into `.npy`.
+
+### 2. Start Training
+
+Once the dataset is ready, configure your experiment YAML (e.g., cfg/exp1.yaml) and start training:
 
 ```bash
 python train.py --config cfg/exp1.yaml
@@ -41,8 +47,9 @@ python train.py \
   --model_depth 5 --model_filters 64
 ```
 
-All training outputs (logs, checkpoints, etc.) will be saved in `data/training/`.
+### 3. Outputs
 
+All training outputs (logs, checkpoints, etc.) will be saved in `data/training/`.
 
 Common flags:
 - `--train_val_dir`, `--test_dir`
@@ -70,7 +77,6 @@ Common flags:
 ## Planned enhancements
 
 - [ ] Add `requirements.txt` with pinned versions
-- [ ] Add `hdf_to_npy.py` conversion script
 - [ ] Add inference CLI wrapper
 - [ ] Post experiment results + images
 - [ ] Include scripts for video creation
