@@ -35,7 +35,8 @@ def set_args():
     cfg['train_paths'], cfg['val_paths'] = split_data(cfg['train_val_paths']['image_paths'],
                                                       cfg['train_val_paths']['label_paths'],
                                                       debug=cfg['debug'], split_ratio=cfg['val_split_ratio'],
-                                                      random_sample=cfg['random_sample'])
+                                                      random_sample=cfg['random_sample'],
+                                                      random_state=cfg['split_seed'])
 
     cfg['model'] = set_model(cfg['model_settings'])
     cfg['optimizer'] = set_optimizer(cfg['optimizer'], cfg["lr"], cfg["momentum"])
@@ -76,6 +77,7 @@ def update_config_args(cfg, args):
     if args.flip_rot is not None: cfg["transforms"]["flip_rot"] = args.flip_rot
     if args.rot_ang is not None: cfg["transforms"]["rot_ang"] = args.rot_ang
     if args.gaus_blur is not None: cfg["transforms"]["gaus_blur"] = args.gaus_blur
+    if args.split_seed is not None: cfg["split_seed"] = args.split_seed
 
     if args.epochs is not None: cfg["epochs"] = args.epochs
     if args.batch_size is not None: cfg["batch_size"] = args.batch_size
@@ -120,6 +122,7 @@ def parse_args():
     p.add_argument("--patch_dataset", type=lambda x: x.lower() == "true")
     p.add_argument("--patch_size", type=int)
     p.add_argument("--patch_stride", type=int)
+    p.add_argument("--split_seed", type=int)
 
     # Transform flags
     p.add_argument("--flipud", type=float)

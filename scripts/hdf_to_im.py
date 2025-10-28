@@ -4,6 +4,7 @@ import glob
 import cv2
 import numpy as np
 from tqdm import tqdm
+from typing import List, Optional, Dict
 
 from utils.cmax_utils import CMaxGenerator
 from utils.config_utils import update_config_dict
@@ -28,7 +29,33 @@ CMAX_DEFAULTS = {
 }
 
 
-def hdf_list_to_im(hdf_paths, output_dir, cmax_cfg=None, override=False, group_name=None, ext='npy'):
+def hdf_list_to_im(
+        hdf_paths: List[str],
+        output_dir: str,
+        cmax_cfg: Optional[Dict] = None,
+        override: bool = False,
+        group_name: Optional[str] = None,
+        ext: str = 'npy'
+) -> None:
+    """
+        Converts a list of HDF radar files into image arrays (e.g., CMAX or VRAD images)
+        and saves them to disk.
+
+        Each input HDF file is processed using a CMaxGenerator instance configured by
+        the provided or default parameters. Output images are saved with consistent
+        naming based on site and optional group name.
+
+        Args:
+            hdf_paths (list[str]): List of paths to HDF files to convert.
+            output_dir (str): Directory where output images will be saved.
+            cmax_cfg (dict, optional): Configuration dictionary for CMaxGenerator.
+                If None, defaults from CMAX_DEFAULTS are used.
+            override (bool, optional): Whether to overwrite existing output files.
+            group_name (str, optional): Optional label added to output filenames.
+                Useful when grouping multiple datasets (e.g., siteA_flocks, siteA_passerine...).
+            ext (str, optional): Output file extension ('npy', 'png', etc.).
+                Use npy for training and png for images
+    """
     # Merge user config with defaults
     cmax_cfg = update_config_dict(CMAX_DEFAULTS, cmax_cfg or {})
     # Verify directory exists

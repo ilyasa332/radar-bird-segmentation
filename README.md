@@ -49,30 +49,20 @@ python train.py \
 
 ### 3. Outputs
 
-All training outputs (logs, checkpoints, etc.) will be saved in `data/training/`.
+All training outputs (logs, checkpoints, etc.) will be saved in `data/training/`. 
 
-Common flags:
-- `--train_val_dir`, `--test_dir`
-- `--epochs`, `--batch_size`, `--name`
-- `--optimizer` (`rmsprop` or `adam`), `--lr`, `--momentum`
-- `--loss` (default: `binary_crossentropy`)
-- `--metrics_threshold` (default: `0.2`)
-- `--val_split_ratio` (default: `0.1`)
-- `--model_input_size`, `--model_depth`, `--model_filters`
+To see logs in TensorBoard, run:
 
-> The training script will:
-> 1) build datasets from `train_val_dir`
-> 2) split into train/val (by day or chunks)
-> 3) construct UNet per `model_settings`
-> 4) compile with selected optimizer/loss/metrics
-> 5) train with callbacks/logging
-> 6) save to `model_save_dir`
+```bash
+tensorboard --logdir=data/training/logs
+```
 
-## Evaluation & Inference
+Then open http://localhost:6006 in your browser.
 
-- Validation happens automatically from the configured split.
-- For test-time evaluation (if `test_dir` is set), the script will iterate over it similarly to train/val.
-- Inference helper functions live in `utils/` / `model/` (see code). A CLI wrapper will be added later.
+## Evaluation
+
+- The train/validation split happens automatically. Change `split_seed` in your YAML for a different split. 
+- To add a dataset for monitoring, set `test_dir` in your experiment YAML and metrics will be logged during training.
 
 ## Planned enhancements
 

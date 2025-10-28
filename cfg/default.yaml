@@ -14,6 +14,7 @@ v_max: 20
 patch_dataset: False
 patch_size: 421
 patch_stride: 105
+split_seed: 42
 
 # Train settings
 epochs: 20
